@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LifeCare Clinic — Lucknow</title>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue: #0B5394;
+    --blue-light: #EAF2FB;
+    --blue-mid: #1A6FBD;
+    --teal: #0D7377;
+    --teal-light: #E8F7F7;
+    --cream: #F7FAFE;
+    --dark: #0A1929;
+    --text: #1C3249;
+    --muted: #5A7A9A;
+    --white: #FFFFFF;
+    --border: #D6E4F0;
+    --green: #1B7A3E;
+    --red: #C0392B;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Plus Jakarta Sans', sans-serif; background: var(--cream); color: var(--text); overflow-x: hidden; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: white; border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5%; height: 68px;
+    box-shadow: 0 2px 12px rgba(11,83,148,0.06);
+  }
+  .logo { display: flex; align-items: center; gap: 10px; }
+  .logo-icon {
+    width: 40px; height: 40px; background: var(--blue); border-radius: 10px;
+    display: flex; align-items: center; justify-content: center; font-size: 1.3rem;
+  }
+  .logo-text { font-family: 'Libre Baskerville', serif; font-size: 1.25rem; color: var(--blue); font-weight: 700; }
+  .logo-text span { display: block; font-size: 0.65rem; color: var(--muted); letter-spacing: 2px; text-transform: uppercase; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 400; }
+  nav ul { list-style: none; display: flex; gap: 2rem; }
+  nav ul a { color: var(--muted); text-decoration: none; font-size: 0.875rem; font-weight: 500; transition: color 0.2s; }
+  nav ul a:hover { color: var(--blue); }
+  .nav-cta {
+    background: var(--blue); color: white; padding: 10px 22px;
+    border-radius: 8px; text-decoration: none; font-size: 0.85rem; font-weight: 600;
+    transition: background 0.2s;
+  }
+  .nav-cta:hover { background: var(--blue-mid); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(135deg, var(--blue) 0%, #083d6e 60%, var(--teal) 100%);
+    display: flex; align-items: center;
+    padding: 100px 5% 60px;
+    position: relative; overflow: hidden;
+  }
+  .hero::after {
+    content: ''; position: absolute; right: -5%; bottom: -10%;
+    width: 500px; height: 500px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 50%; border: 60px solid rgba(255,255,255,0.06);
+  }
+  .hero-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 4rem; align-items: center; width: 100%; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,0.12); color: rgba(255,255,255,0.9);
+    border: 1px solid rgba(255,255,255,0.2); padding: 7px 16px; border-radius: 50px;
+    font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 1.5rem;
+  }
+  .hero-badge::before { content: '🏥'; font-size: 0.9rem; }
+  .hero h1 {
+    font-family: 'Libre Baskerville', serif;
+    font-size: clamp(2.2rem, 4vw, 3.5rem);
+    color: white; line-height: 1.2; margin-bottom: 1.25rem;
+  }
+  .hero h1 em { color: #7DD3FC; font-style: italic; }
+  .hero p { color: rgba(255,255,255,0.72); font-size: 1rem; line-height: 1.75; margin-bottom: 2rem; max-width: 480px; }
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-white {
+    background: white; color: var(--blue); padding: 13px 28px;
+    border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 0.9rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .btn-white:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.15); }
+  .btn-ghost-white {
+    background: transparent; color: white; padding: 12px 28px;
+    border: 1.5px solid rgba(255,255,255,0.35); border-radius: 8px;
+    text-decoration: none; font-weight: 500; font-size: 0.9rem;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .btn-ghost-white:hover { border-color: white; background: rgba(255,255,255,0.1); }
+  /* Book card */
+  .hero-card {
+    background: white; border-radius: 20px;
+    padding: 2rem; box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+  }
+  .hero-card h3 { font-size: 1.1rem; color: var(--dark); font-weight: 600; margin-bottom: 0.25rem; }
+  .hero-card p { font-size: 0.8rem; color: var(--muted); margin-bottom: 1.5rem; }
+  .form-group { margin-bottom: 1rem; }
+  .form-group label { display: block; font-size: 0.775rem; font-weight: 600; color: var(--text); margin-bottom: 0.4rem; letter-spacing: 0.3px; text-transform: uppercase; }
+  .form-group select, .form-group input {
+    width: 100%; padding: 10px 14px; border: 1.5px solid var(--border);
+    border-radius: 8px; font-size: 0.875rem; color: var(--text);
+    font-family: 'Plus Jakarta Sans', sans-serif; outline: none;
+    transition: border-color 0.2s; background: white;
+  }
+  .form-group select:focus, .form-group input:focus { border-color: var(--blue); }
+  .book-btn {
+    width: 100%; background: var(--blue); color: white; padding: 13px;
+    border: none; border-radius: 8px; font-size: 0.9rem; font-weight: 600;
+    cursor: pointer; font-family: 'Plus Jakarta Sans', sans-serif;
+    transition: background 0.2s; margin-top: 0.5rem;
+  }
+  .book-btn:hover { background: var(--blue-mid); }
+  .emergency-strip {
+    background: rgba(192,57,43,0.08); border: 1px solid rgba(192,57,43,0.2);
+    border-radius: 8px; padding: 10px 14px; margin-top: 1rem;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .emergency-strip span { font-size: 0.775rem; color: var(--red); font-weight: 600; }
+  .emergency-strip a { color: var(--red); text-decoration: none; font-weight: 700; font-size: 0.875rem; }
+
+  /* STATS STRIP */
+  .stats-strip {
+    background: var(--blue); color: white;
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    text-align: center;
+  }
+  .stat-item { padding: 2rem 1rem; border-right: 1px solid rgba(255,255,255,0.1); }
+  .stat-item:last-child { border-right: none; }
+  .stat-item strong { display: block; font-family: 'Libre Baskerville', serif; font-size: 2rem; color: #7DD3FC; }
+  .stat-item span { font-size: 0.8rem; color: rgba(255,255,255,0.6); text-transform: uppercase; letter-spacing: 1px; }
+
+  /* SERVICES */
+  .services-section { padding: 80px 5%; background: white; }
+  .section-center { text-align: center; margin-bottom: 3rem; }
+  .section-tag { font-size: 0.72rem; letter-spacing: 3px; text-transform: uppercase; color: var(--blue); font-weight: 600; margin-bottom: 0.5rem; }
+  .section-title { font-family: 'Libre Baskerville', serif; font-size: clamp(1.7rem, 2.8vw, 2.4rem); color: var(--dark); line-height: 1.25; }
+  .section-sub { color: var(--muted); font-size: 0.95rem; line-height: 1.7; max-width: 500px; margin: 0.75rem auto 0; }
+  .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; max-width: 1100px; margin: 0 auto; }
+  .service-card {
+    background: var(--cream); border: 1.5px solid var(--border);
+    border-radius: 16px; padding: 1.75rem;
+    transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+    cursor: default;
+  }
+  .service-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(11,83,148,0.1); border-color: var(--blue); }
+  .service-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+  .service-card h3 { font-size: 1.05rem; font-weight: 600; color: var(--dark); margin-bottom: 0.4rem; }
+  .service-card p { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
+  .service-tag { display: inline-block; margin-top: 0.75rem; background: var(--blue-light); color: var(--blue); font-size: 0.72rem; font-weight: 600; padding: 4px 12px; border-radius: 50px; }
+
+  /* DOCTORS */
+  .doctors-section { padding: 80px 5%; background: var(--cream); }
+  .doctors-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.75rem; max-width: 1100px; margin: 0 auto; }
+  .doctor-card {
+    background: white; border-radius: 18px; overflow: hidden;
+    border: 1px solid var(--border);
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+  .doctor-card:hover { transform: translateY(-5px); box-shadow: 0 16px 40px rgba(11,83,148,0.1); }
+  .doctor-top {
+    padding: 2rem 1.5rem 1.5rem; text-align: center;
+    background: linear-gradient(180deg, var(--blue-light) 0%, white 100%);
+  }
+  .doctor-avatar {
+    width: 80px; height: 80px; border-radius: 50%; margin: 0 auto 1rem;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2rem; border: 3px solid white;
+    box-shadow: 0 4px 16px rgba(11,83,148,0.15);
+  }
+  .doc-a1 { background: linear-gradient(135deg, #BBDEFB, #64B5F6); }
+  .doc-a2 { background: linear-gradient(135deg, #B2EBF2, #4DD0E1); }
+  .doc-a3 { background: linear-gradient(135deg, #C8E6C9, #66BB6A); }
+  .doc-a4 { background: linear-gradient(135deg, #F8BBD9, #F48FB1); }
+  .doctor-top h3 { font-size: 1.05rem; font-weight: 600; color: var(--dark); }
+  .doc-spec { font-size: 0.8rem; color: var(--blue); font-weight: 500; margin: 0.2rem 0 0.5rem; }
+  .doc-exp { font-size: 0.775rem; color: var(--muted); }
+  .doctor-bottom { padding: 1.25rem 1.5rem; border-top: 1px solid var(--border); }
+  .doc-meta { display: flex; justify-content: space-between; margin-bottom: 1rem; }
+  .doc-meta-item { text-align: center; }
+  .doc-meta-item strong { display: block; font-size: 0.9rem; color: var(--dark); }
+  .doc-meta-item span { font-size: 0.72rem; color: var(--muted); }
+  .avail-badge { display: inline-flex; align-items: center; gap: 5px; font-size: 0.75rem; font-weight: 500; }
+  .avail-badge.online { color: var(--green); }
+  .avail-badge.busy { color: var(--red); }
+  .avail-badge::before { content: ''; width: 7px; height: 7px; border-radius: 50%; }
+  .avail-badge.online::before { background: var(--green); }
+  .avail-badge.busy::before { background: var(--red); }
+  .book-doc-btn {
+    display: block; width: 100%; background: var(--blue-light); color: var(--blue);
+    border: none; padding: 9px; border-radius: 8px;
+    font-size: 0.85rem; font-weight: 600; cursor: pointer;
+    font-family: 'Plus Jakarta Sans', sans-serif; transition: background 0.2s;
+    text-align: center; text-decoration: none;
+  }
+  .book-doc-btn:hover { background: var(--blue); color: white; }
+
+  /* PROCESS */
+  .process-section { padding: 80px 5%; background: var(--blue); }
+  .process-section .section-tag { color: #7DD3FC; }
+  .process-section .section-title { color: white; }
+  .process-section .section-sub { color: rgba(255,255,255,0.6); }
+  .steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0; max-width: 900px; margin: 3rem auto 0; position: relative; }
+  .steps-grid::before {
+    content: ''; position: absolute; top: 40px; left: 10%; right: 10%; height: 2px;
+    background: rgba(255,255,255,0.15);
+  }
+  .step { text-align: center; padding: 0 1rem; position: relative; }
+  .step-num {
+    width: 60px; height: 60px; border-radius: 50%; margin: 0 auto 1.25rem;
+    background: rgba(255,255,255,0.15); border: 2px solid rgba(255,255,255,0.25);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem; position: relative; z-index: 1;
+  }
+  .step h3 { font-size: 0.95rem; font-weight: 600; color: white; margin-bottom: 0.4rem; }
+  .step p { font-size: 0.8rem; color: rgba(255,255,255,0.55); line-height: 1.6; }
+
+  /* TESTIMONIALS */
+  .reviews-section { padding: 80px 5%; background: white; }
+  .reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; max-width: 1100px; margin: 0 auto; }
+  .review-card {
+    background: var(--cream); border: 1px solid var(--border);
+    border-radius: 16px; padding: 1.75rem;
+    transition: box-shadow 0.25s;
+  }
+  .review-card:hover { box-shadow: 0 8px 24px rgba(11,83,148,0.08); }
+  .review-stars { color: #F59E0B; font-size: 0.9rem; letter-spacing: 2px; margin-bottom: 1rem; }
+  .review-card blockquote { font-style: italic; color: var(--text); font-size: 0.9rem; line-height: 1.7; margin-bottom: 1.25rem; }
+  .reviewer { display: flex; align-items: center; gap: 0.75rem; }
+  .rev-avatar {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: var(--blue); color: white;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.8rem; font-weight: 700;
+  }
+  .rev-info strong { display: block; font-size: 0.85rem; color: var(--dark); }
+  .rev-info span { font-size: 0.75rem; color: var(--muted); }
+  .verified-badge { display: inline-flex; align-items: center; gap: 4px; background: #E8F5E9; color: #1B7A3E; font-size: 0.68rem; font-weight: 600; padding: 2px 8px; border-radius: 50px; margin-top: 4px; }
+
+  /* CONTACT */
+  .contact-section { padding: 80px 5%; background: var(--cream); }
+  .contact-inner { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+  .contact-info h2 { font-family: 'Libre Baskerville', serif; font-size: 2rem; color: var(--dark); margin-bottom: 2rem; }
+  .contact-row { display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 1.5rem; }
+  .contact-icon {
+    width: 44px; height: 44px; min-width: 44px; background: var(--blue-light); border-radius: 10px;
+    display: flex; align-items: center; justify-content: center; font-size: 1.2rem;
+  }
+  .contact-row strong { display: block; font-size: 0.875rem; font-weight: 600; color: var(--dark); margin-bottom: 0.25rem; }
+  .contact-row p { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
+  .map-box {
+    background: linear-gradient(135deg, #DBEAFE, #BFDBFE);
+    border-radius: 16px; overflow: hidden; height: 100%; min-height: 320px;
+    display: flex; align-items: center; justify-content: center;
+    position: relative; border: 1px solid var(--border);
+  }
+  .map-box-inner { text-align: center; }
+  .map-box-inner .map-emoji { font-size: 4rem; display: block; margin-bottom: 1rem; }
+  .map-box-inner p { font-size: 0.85rem; color: var(--blue); font-weight: 500; }
+  .directions-btn {
+    display: inline-block; margin-top: 1rem; background: var(--blue); color: white;
+    padding: 10px 24px; border-radius: 8px; text-decoration: none; font-size: 0.85rem; font-weight: 600;
+    transition: background 0.2s;
+  }
+  .directions-btn:hover { background: var(--blue-mid); }
+
+  /* FOOTER */
+  footer {
+    background: var(--dark); color: rgba(255,255,255,0.5);
+    padding: 2.5rem 5%; text-align: center;
+  }
+  .footer-logo { font-family: 'Libre Baskerville', serif; font-size: 1.25rem; color: #7DD3FC; margin-bottom: 0.5rem; }
+  footer p { font-size: 0.82rem; line-height: 1.9; }
+  .footer-links { display: flex; gap: 2rem; justify-content: center; margin: 1rem 0; flex-wrap: wrap; }
+  .footer-links a { color: rgba(255,255,255,0.4); text-decoration: none; font-size: 0.8rem; transition: color 0.2s; }
+  .footer-links a:hover { color: #7DD3FC; }
+
+  /* WA FLOAT */
+  .wa-float {
+    position: fixed; bottom: 24px; right: 24px; z-index: 200;
+    background: #25D366; color: white; width: 56px; height: 56px;
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-size: 1.6rem; text-decoration: none;
+    box-shadow: 0 4px 20px rgba(37,211,102,0.45);
+    animation: wapulse 2s infinite;
+  }
+  @keyframes wapulse { 0%,100%{box-shadow:0 4px 20px rgba(37,211,102,0.4)}50%{box-shadow:0 4px 32px rgba(37,211,102,0.7)} }
+
+  @media(max-width:768px){
+    nav ul{display:none}
+    .hero-inner{grid-template-columns:1fr}
+    .hero-card{display:none}
+    .stats-strip{grid-template-columns:repeat(2,1fr)}
+    .steps-grid::before{display:none}
+    .contact-inner{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">
+    <div class="logo-icon">🏥</div>
+    <div class="logo-text">LifeCare Clinic<span>Multi-Speciality · Lucknow</span></div>
+  </div>
+  <ul>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#doctors">Doctors</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#doctors" class="nav-cta">📅 Book Appointment</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-badge">NABH Accredited Clinic · Est. 2010</div>
+      <h1>Your Health,<br>Our <em>Priority</em></h1>
+      <p>Lucknow's trusted multi-speciality clinic. Expert doctors, modern diagnostics, and compassionate care — all under one roof in Gomti Nagar.</p>
+      <div class="hero-actions">
+        <a href="#doctors" class="btn-white">📅 Book Appointment</a>
+        <a href="#services" class="btn-ghost-white">Our Services →</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <h3>Book an Appointment</h3>
+      <p>Quick, easy — confirmed in minutes</p>
+      <div class="form-group">
+        <label>Select Department</label>
+        <select>
+          <option>General Medicine</option>
+          <option>Cardiology</option>
+          <option>Orthopaedics</option>
+          <option>Gynaecology</option>
+          <option>Paediatrics</option>
+          <option>Skin & Hair</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Preferred Date</label>
+        <input type="date" />
+      </div>
+      <div class="form-group">
+        <label>Your Name</label>
+        <input type="text" placeholder="Full name" />
+      </div>
+      <div class="form-group">
+        <label>Mobile Number</label>
+        <input type="tel" placeholder="+91 XXXXX XXXXX" />
+      </div>
+      <button class="book-btn" onclick="alert('✅ Appointment request submitted!\n\nHum jald aapko call karenge.\n\nOr directly WhatsApp karein: +91 98765 43210')">Confirm Appointment →</button>
+      <div class="emergency-strip">
+        <span>🚨 Emergency?</span>
+        <a href="tel:+918108884444">Call: 81088 84444</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-strip">
+  <div class="stat-item"><strong>15+</strong><span>Years of Care</span></div>
+  <div class="stat-item"><strong>20+</strong><span>Specialist Doctors</span></div>
+  <div class="stat-item"><strong>1 Lakh+</strong><span>Patients Treated</span></div>
+  <div class="stat-item"><strong>4.9★</strong><span>Google Rating</span></div>
+</div>
+
+<!-- SERVICES -->
+<section class="services-section" id="services">
+  <div class="section-center">
+    <div class="section-tag">What We Offer</div>
+    <h2 class="section-title">Comprehensive Healthcare</h2>
+    <p class="section-sub">From routine check-ups to complex treatments — we cover all your health needs with the latest medical technology.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">🫀</div>
+      <h3>Cardiology</h3>
+      <p>ECG, Echo, Holter monitoring, and expert cardiac consultations for heart health.</p>
+      <span class="service-tag">Available Daily</span>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🦴</div>
+      <h3>Orthopaedics</h3>
+      <p>Bone, joint & spine care. Sports injuries, fractures, and arthritis treatment.</p>
+      <span class="service-tag">Mon–Sat</span>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">👶</div>
+      <h3>Paediatrics</h3>
+      <p>Child healthcare, immunisation schedules, growth monitoring & newborn care.</p>
+      <span class="service-tag">Available Daily</span>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🧪</div>
+      <h3>Diagnostics & Lab</h3>
+      <p>Full blood panel, urine, thyroid, diabetes, and 200+ tests with same-day reports.</p>
+      <span class="service-tag">7 AM – 9 PM</span>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🩻</div>
+      <h3>Radiology</h3>
+      <p>Digital X-Ray, Ultrasound, and CT Scan with expert radiologist reports.</p>
+      <span class="service-tag">Available Daily</span>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🌸</div>
+      <h3>Gynaecology</h3>
+      <p>Women's health, pregnancy care, PCOS, and complete gynaecological services.</p>
+      <span class="service-tag">Mon–Sat</span>
+    </div>
+  </div>
+</section>
+
+<!-- DOCTORS -->
+<section class="doctors-section" id="doctors">
+  <div class="section-center">
+    <div class="section-tag">Our Experts</div>
+    <h2 class="section-title">Meet Our Doctors</h2>
+    <p class="section-sub">Our team of experienced, qualified specialists is committed to delivering the best possible care for every patient.</p>
+  </div>
+  <div class="doctors-grid">
+    <div class="doctor-card">
+      <div class="doctor-top">
+        <div class="doctor-avatar doc-a1">👨‍⚕️</div>
+        <h3>Dr. Rajeev Sharma</h3>
+        <div class="doc-spec">Senior Physician — General Medicine</div>
+        <div class="doc-exp">MBBS, MD · 18 Years Experience</div>
+      </div>
+      <div class="doctor-bottom">
+        <div class="doc-meta">
+          <div class="doc-meta-item"><strong>800+</strong><span>Patients</span></div>
+          <div class="doc-meta-item"><strong>4.9★</strong><span>Rating</span></div>
+          <div class="doc-meta-item"><span class="avail-badge online">Available</span></div>
+        </div>
+        <a href="#" class="book-doc-btn" onclick="alert('Booking for Dr. Rajeev Sharma\n\nWhatsApp: +91 98765 43210')">Book Appointment</a>
+      </div>
+    </div>
+    <div class="doctor-card">
+      <div class="doctor-top">
+        <div class="doctor-avatar doc-a2">👩‍⚕️</div>
+        <h3>Dr. Priya Verma</h3>
+        <div class="doc-spec">Gynaecologist & Obstetrician</div>
+        <div class="doc-exp">MBBS, MS (Gynae) · 14 Years Experience</div>
+      </div>
+      <div class="doctor-bottom">
+        <div class="doc-meta">
+          <div class="doc-meta-item"><strong>1200+</strong><span>Patients</span></div>
+          <div class="doc-meta-item"><strong>5.0★</strong><span>Rating</span></div>
+          <div class="doc-meta-item"><span class="avail-badge online">Available</span></div>
+        </div>
+        <a href="#" class="book-doc-btn" onclick="alert('Booking for Dr. Priya Verma\n\nWhatsApp: +91 98765 43210')">Book Appointment</a>
+      </div>
+    </div>
+    <div class="doctor-card">
+      <div class="doctor-top">
+        <div class="doctor-avatar doc-a3">👨‍⚕️</div>
+        <h3>Dr. Amit Tiwari</h3>
+        <div class="doc-spec">Orthopaedic Surgeon</div>
+        <div class="doc-exp">MBBS, MS (Ortho) · 12 Years Experience</div>
+      </div>
+      <div class="doctor-bottom">
+        <div class="doc-meta">
+          <div class="doc-meta-item"><strong>600+</strong><span>Patients</span></div>
+          <div class="doc-meta-item"><strong>4.8★</strong><span>Rating</span></div>
+          <div class="doc-meta-item"><span class="avail-badge busy">Busy Today</span></div>
+        </div>
+        <a href="#" class="book-doc-btn" onclick="alert('Booking for Dr. Amit Tiwari\n\nWhatsApp: +91 98765 43210')">Book Appointment</a>
+      </div>
+    </div>
+    <div class="doctor-card">
+      <div class="doctor-top">
+        <div class="doctor-avatar doc-a4">👩‍⚕️</div>
+        <h3>Dr. Nisha Singh</h3>
+        <div class="doc-spec">Paediatrician & Child Specialist</div>
+        <div class="doc-exp">MBBS, DCH · 10 Years Experience</div>
+      </div>
+      <div class="doctor-bottom">
+        <div class="doc-meta">
+          <div class="doc-meta-item"><strong>950+</strong><span>Patients</span></div>
+          <div class="doc-meta-item"><strong>4.9★</strong><span>Rating</span></div>
+          <div class="doc-meta-item"><span class="avail-badge online">Available</span></div>
+        </div>
+        <a href="#" class="book-doc-btn" onclick="alert('Booking for Dr. Nisha Singh\n\nWhatsApp: +91 98765 43210')">Book Appointment</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process-section" id="process">
+  <div class="section-center">
+    <div class="section-tag">How It Works</div>
+    <h2 class="section-title">Simple 4-Step Process</h2>
+    <p class="section-sub">Booking an appointment at LifeCare Clinic is quick and hassle-free.</p>
+  </div>
+  <div class="steps-grid">
+    <div class="step"><div class="step-num">📲</div><h3>Book Online</h3><p>Fill the form or WhatsApp us your preferred doctor & time</p></div>
+    <div class="step"><div class="step-num">✅</div><h3>Confirmation</h3><p>We confirm your slot within 15 minutes via call or WhatsApp</p></div>
+    <div class="step"><div class="step-num">🏥</div><h3>Visit Clinic</h3><p>Arrive 10 mins early. No long queues — we respect your time</p></div>
+    <div class="step"><div class="step-num">💊</div><h3>Treatment & Care</h3><p>Consultation, prescription & follow-up care arranged for you</p></div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews-section">
+  <div class="section-center">
+    <div class="section-tag">Patient Stories</div>
+    <h2 class="section-title">Trusted by Thousands</h2>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <blockquote>"Dr. Priya Verma is outstanding. Her care during my pregnancy was exceptional — calm, thorough, and always available for doubts. Delivered my baby safely here. Forever grateful."</blockquote>
+      <div class="reviewer">
+        <div class="rev-avatar">SK</div>
+        <div class="rev-info">
+          <strong>Sunita Kapoor</strong>
+          <span>Gomti Nagar, Lucknow</span>
+          <div class="verified-badge">✓ Verified Patient</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <blockquote>"Had my knee surgery with Dr. Tiwari. Excellent surgeon — explained everything clearly, recovery was smooth. The clinic is clean, modern, and staff is very cooperative."</blockquote>
+      <div class="reviewer">
+        <div class="rev-avatar">RM</div>
+        <div class="rev-info">
+          <strong>Rajesh Mishra</strong>
+          <span>Indira Nagar, Lucknow</span>
+          <div class="verified-badge">✓ Verified Patient</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <blockquote>"Lab reports were ready in 4 hours. Dr. Sharma diagnosed my thyroid issue instantly. The appointment system is well-organised — no waiting at all. Best clinic in Lucknow!"</blockquote>
+      <div class="reviewer">
+        <div class="rev-avatar">AP</div>
+        <div class="rev-info">
+          <strong>Ananya Pathak</strong>
+          <span>Aliganj, Lucknow</span>
+          <div class="verified-badge">✓ Verified Patient</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="section-center">
+    <div class="section-tag">Find Us</div>
+    <h2 class="section-title">Visit LifeCare Clinic</h2>
+  </div>
+  <div class="contact-inner">
+    <div class="contact-info">
+      <h2>We're Here for You</h2>
+      <div class="contact-row">
+        <div class="contact-icon">📍</div>
+        <div><strong>Address</strong><p>14/3, Viram Khand, Gomti Nagar,<br>Lucknow, Uttar Pradesh — 226010</p></div>
+      </div>
+      <div class="contact-row">
+        <div class="contact-icon">🕐</div>
+        <div><strong>OPD Timings</strong><p>Mon–Sat: 9:00 AM – 8:00 PM<br>Sunday: 10:00 AM – 2:00 PM (Emergency 24/7)</p></div>
+      </div>
+      <div class="contact-row">
+        <div class="contact-icon">📞</div>
+        <div><strong>Appointment & Enquiry</strong><p>+91 98765 43210 (WhatsApp)<br>+91 81088 84444 (Emergency)</p></div>
+      </div>
+      <div class="contact-row">
+        <div class="contact-icon">✉️</div>
+        <div><strong>Email</strong><p>lifecare.lucknow@gmail.com<br>appointments@lifecareclinic.in</p></div>
+      </div>
+      <a href="https://wa.me/919876543210" class="btn-white" style="display:inline-block;background:var(--blue);color:white;padding:13px 28px;border-radius:8px;text-decoration:none;font-weight:600;font-size:0.9rem;margin-top:0.5rem;">💬 WhatsApp for Appointment</a>
+    </div>
+    <div class="map-box">
+      <div class="map-box-inner">
+        <span class="map-emoji">🗺️</span>
+        <p>14/3, Viram Khand<br>Gomti Nagar, Lucknow</p>
+        <a href="https://maps.google.com" class="directions-btn">Get Directions →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">LifeCare Clinic</div>
+  <div class="footer-links">
+    <a href="#services">Services</a>
+    <a href="#doctors">Doctors</a>
+    <a href="#process">How It Works</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <p>📍 Gomti Nagar, Lucknow &nbsp;|&nbsp; 📞 +91 98765 43210 &nbsp;|&nbsp; 🕐 Mon–Sat: 9 AM – 8 PM</p>
+  <p style="margin-top:0.5rem;font-size:0.75rem;opacity:0.45;">© 2025 LifeCare Clinic · NABH Accredited · Website by Shivam Bharti — shivrajventures.github.io</p>
+</footer>
+
+<a href="https://wa.me/919876543210" class="wa-float" title="WhatsApp">💬</a>
+
+<script>
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const t = document.querySelector(a.getAttribute('href'));
+      if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth' }); }
+    });
+  });
+</script>
+</body>
+</html>
